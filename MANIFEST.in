@@ -7,3 +7,9 @@ recursive-include tools *.py
 recursive-include src/contactimpactbench/data *.csv
 recursive-include src/contactimpactbench/_legacy *.py
 recursive-exclude * __pycache__ *.pyc .pytest_cache .venv* *.egg-info
+
+recursive-include examples *.json
+recursive-include evidence *.csv *.py *.cpp
+recursive-include results *.csv *.json
+include ci_check.py
+recursive-include src/cib_a5 *.py

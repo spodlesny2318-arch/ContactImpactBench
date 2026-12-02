@@ -1,0 +1,15 @@
+{
+  "m": 0.62,
+  "R": 0.12,
+  "I": 0.005952,
+  "pressure": 55160.0,
+  "mu": 0.2,
+  "cn": 3000.0,
+  "law": "A",
+  "closure": "distributed",
+  "kt": null,
+  "ct": null,
+  "alpha": 0.5,
+  "radial_nodes": 64,
+  "event_policy": "zero_storage"
+}

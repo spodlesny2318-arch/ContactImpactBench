@@ -1,0 +1,28 @@
+{
+  "model": {
+    "m": 0.62,
+    "R": 0.12,
+    "I": 0.005952,
+    "pressure": 55160.0,
+    "mu": 0.18,
+    "cn": 3000.0,
+    "law": "A",
+    "closure": "distributed",
+    "kt": null,
+    "ct": null,
+    "alpha": 1.0,
+    "radial_nodes": 64
+  },
+  "initial": {
+    "v": [
+      5,
+      3,
+      -3
+    ],
+    "w": [
+      2,
+      -3,
+      -80
+    ]
+  }
+}

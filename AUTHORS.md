@@ -1,6 +1,6 @@
-# Authors and citation — ContactImpactBench 0.1.4
+# Authors and citation — ContactImpactBench 0.2.0rc1
 
-The authors/creators of the ContactImpactBench software release **0.1.4** and of
+The authors/creators of the ContactImpactBench software release **0.2.0rc1** and of
 its planned SoftwareX article are, in the following order:
 
 1. **Serhii Podliesnyi** — ORCID: https://orcid.org/0000-0001-8271-4004

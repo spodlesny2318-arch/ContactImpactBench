@@ -1,24 +1,5 @@
-# ContactImpactBench v0.1.4 — author metadata correction release gate
+# Release gate — 0.2.0rc1
 
-## Scope
+Candidate preserves historical 0.1.4 benchmarks and A6.4 hybrid API. Numerical implementation files preserved, apart from version identifiers. Local installed-wheel verification: see separately packaged A7 logs. Not published.
 
-This is a metadata-only correction to the already verified 0.1.3 numerical
-software. No computational source kernels or archived CSV benchmarks have
-changed. Earlier published v0.1.3 files must remain immutable.
-
-## Required prior to release
-
-- [ ] Confirm `CITATION.cff`, PyPI `pyproject.toml`, `AUTHORS.md`, and Zenodo
-  creators all use: Serhii Podliesnyi; Oksana Chmykhova; Bohdan Vorobiov.
-- [ ] Confirm corresponding author Serhii Podliesnyi and ORCIDs.
-- [ ] Ensure code/source/CSV frozen SHA-256 checks are identical to v0.1.3.
-- [ ] Confirm local 23 pytest checks plus complete archived 64-case regression.
-- [ ] Push changes to main and confirm 4/4 jobs in GitHub Actions.
-- [ ] Build wheel and sdist for **0.1.4**, check with Twine, and test wheel
-  from a new virtual environment (never overwrite any 0.1.3 files).
-- [ ] Create Git tag and Release `v0.1.4` only after these gates pass.
-- [ ] Publish to main PyPI and verify clean index installation.
-- [ ] Upload **v0.1.4** source snapshot, not v0.1.3, into the unpublished
-  Zenodo draft. Verify creators and type `Software`; only then publish DOI.
-
-Numerical regression does not constitute experimental validation.
+Required before final 0.2.0: Windows check of candidate, GitHub Actions 2 OS × 5 Python matrix, review logs and dependency resolution; fix issues without adjusting scientific thresholds. Confirm authorship and declarations; select journal; assign final version, rebuild and rerun CI on final tag; archive exact final sources, wheel, sdist and evidence with DOI. No DOI or cloud run ID is claimed. Experimental validation and independent adoption are outside the evidence. No new physical-case matrix required.

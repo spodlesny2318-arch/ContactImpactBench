@@ -18,3 +18,5 @@ dist/
 reports/
 local_verification.json
 verification_record.json
+
+verification-ci/

@@ -1,3 +1,10 @@
+## 0.2.0rc1 (2026-12-02; release candidate)
+
+- Preserve the 0.1.4 numerical API and archived benchmark data.
+- Add A6.4 hybrid solver and independent auditing as `cib_a5` and `contactimpactbench-hybrid`.
+- Add external coherent-fault fixtures and installed-wheel CI.
+- This candidate has not been published; cloud CI is pending.
+
 # Changelog
 
 ## 0.1.4 — 2026-11-11 (authorship metadata correction; candidate)
