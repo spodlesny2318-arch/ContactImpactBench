@@ -51,6 +51,8 @@ def solve(p:Model,initial:Initial,h=5e-6,max_time=.05,event_tol=1e-12):
     # Reject stage crossings instead of silently integrating through a stick event.
     slip0=y[1:3]+p.R*np.array([-y[5],y[4]]); spin0=y[6]
     def guard(z):
+        if not np.all(np.isfinite(z)):raise ValueError('nonfinite RK4 state')
+        if z[0]>p.R:raise ValueError('indentation exceeds reduced geometry range')
         if p.mu>0 and z[0]>0:
             slip=z[1:3]+p.R*np.array([-z[5],z[4]])
             if (np.linalg.norm(slip0)>0 and slip@slip0<=0) or (spin0!=0 and z[6]*spin0<=0):
@@ -68,9 +70,9 @@ def solve(p:Model,initial:Initial,h=5e-6,max_time=.05,event_tol=1e-12):
                 mid=(lo+hi)/2
                 if advance(y,mid)[0]>0:lo=mid
                 else:hi=mid
-            tau=(lo+hi)/2;ye=advance(y,tau);guard=float(ye[0]);ye[0]=0.
+            tau=(lo+hi)/2;ye=advance(y,tau);event_guard=float(ye[0]);ye[0]=0.
             rows.append(export(p,t+tau,ye,'pre'));tail(rows,h)
-            return rows,dict(bracket_s=hi-lo,guard_m=guard,steps=i)
+            return rows,dict(bracket_s=hi-lo,guard_m=event_guard,steps=i)
         if not np.all(np.isfinite(yn)) or yn[0]<=0:raise ValueError('invalid trajectory')
         t=i*h;y=yn;rows.append(export(p,t,y))
     raise ValueError('no release within max_time')

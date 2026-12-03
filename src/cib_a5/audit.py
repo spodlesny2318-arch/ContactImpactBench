@@ -5,13 +5,27 @@ from .kelvin_checks import check_kelvin_equality
 from .model import Model
 from .hcea import audit as kelvin_audit,TOL
 from .reference import reference
+from .solver import FIELDS
 
 def audit(rows,p,full=False):
     if isinstance(p,Model):p=p.metadata()
     model=Model.from_metadata(p)
     if 'event_policy' in p and p['event_policy'] != model.metadata()['event_policy']:
         raise ValueError('event_policy inconsistent with closure')
+    # Validate the complete public trace schema before dispatching to either closure.
+    nums=[k for k in FIELDS if k not in ('mode','event')]
+    try:
+        rows=[{**r,**{k:float(r[k]) for k in nums}} for r in rows]
+        if len(rows)<4 or not all(r['mode'] in ('contact','free') and r['event'] in ('','pre','post') and all(np.isfinite(r[k]) for k in nums) for r in rows):
+            raise ValueError('invalid trace values')
+    except (KeyError,TypeError,OverflowError) as e:
+        raise ValueError('invalid trace schema') from e
+    if any(r['delta'] < -TOL['geometry_m'] or r['delta']>model.R for r in rows):
+        raise ValueError('indentation outside declared model range')
     if model.closure=='kelvin':
+        if any(r['D_patch']!=0. for r in rows):raise ValueError('D_patch must be zero for Kelvin closure')
+        if np.hypot(rows[0]['x1'],rows[0]['x2'])>TOL['geometry_m']:
+            raise ValueError('initial Kelvin memory must be zero')
         return check_kelvin_equality(rows,model,kelvin_audit(rows,model.metadata()))
     T=TOL;m,R,I,P,mu,cn,alpha=(model.m,model.R,model.I,model.pressure,model.mu,model.cn,model.alpha)
     nums='t delta vx vy vz w1 w2 w3 x1 x2 z1 z2 g1 g2 N Fx Fy M D_event D_patch'.split();n=len(rows)

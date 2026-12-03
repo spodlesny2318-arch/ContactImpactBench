@@ -38,7 +38,7 @@ def audit(rows,p,tol=None):
     def vec(r,*names):return np.array([r[n] for n in names])
     def state(r,i):
         d=r['delta']; v=vec(r,'vx','vy','vz'); w=vec(r,'w1','w2','w3'); x=vec(r,'x1','x2'); z=vec(r,'z1','z2'); g=vec(r,'g1','g2'); F=vec(r,'Fx','Fy'); N=r['N']; M=r['M']; s=v[:2]+R*np.array([-w[1],w[0]])
-        if d < -T['geometry_m'] or (p['law']=='B' and d>R): raise ValueError('indentation outside declared model range')
+        if d < -T['geometry_m'] or d>R: raise ValueError('indentation outside declared model range')
         f=2*np.pi*R*pressure*d if p['law']=='A' else np.pi*pressure*(2*R*d-d*d)
         U=np.pi*R*pressure*d*d if p['law']=='A' else np.pi*pressure*(R*d*d-d**3/3)
         K=.5*m*(v@v)+.5*I*(w@w); Ut=.5*k*(x@x)

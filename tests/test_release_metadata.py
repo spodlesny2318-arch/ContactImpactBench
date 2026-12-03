@@ -4,13 +4,13 @@ import contactimpactbench
 
 
 def test_package_version_matches():
-    assert contactimpactbench.__version__ == '0.2.0rc1'
+    assert contactimpactbench.__version__ == '0.2.0rc2'
 
 
 def test_distributable_has_metadata():
     m = metadata('contactimpactbench')
     assert m['Name'] == 'contactimpactbench'
-    assert m['Version'] == '0.2.0rc1'
+    assert m['Version'] == '0.2.0rc2'
     assert m['License-Expression'] == 'MIT'
 
 

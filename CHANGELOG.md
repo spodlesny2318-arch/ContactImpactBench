@@ -1,9 +1,19 @@
+# Changelog — release hardening
+
+## 0.2.0rc2 (release candidate)
+
+- Validate all trace fields before dispatch; enforce reserved zero patch power and zero initial Kelvin memory within the geometry tolerance.
+- Check initial vector shapes separately; reject over-indentation on all RK4 stages and external records for both normal laws.
+- Check independent reference convergence and scaled power identity; retry with a refined radial partition and fail closed if unresolved.
+- Expose `contactimpactbench.hybrid` while retaining `cib_a5` and the historical API.
+- Add diagnostic regression tests and reorganize public documentation. No changes to legacy numerical kernels, archived CSVs, or HCEA residual tolerances.
+
 ## 0.2.0rc1 (2026-12-02; release candidate)
 
 - Preserve the 0.1.4 numerical API and archived benchmark data.
 - Add A6.4 hybrid solver and independent auditing as `cib_a5` and `contactimpactbench-hybrid`.
 - Add external coherent-fault fixtures and installed-wheel CI.
-- This candidate has not been published; cloud CI is pending.
+- RC1 evidence is retained separately; these checks do not establish RC2 status.
 
 # Changelog
 

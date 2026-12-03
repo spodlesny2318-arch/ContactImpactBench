@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory(prefix='cib_installed_') as tmp:
     for n in ('tests','examples','results','evidence','provenance'): shutil.copytree(ROOT/n,t/n)
     # The historical provenance test hashes archived source files as well as the standalone reference.
     shutil.copytree(ROOT/'src',t/'src')
-    run('environment',['-c','import contactimpactbench,cib_a5,sys,numpy,scipy; print(sys.version,numpy.__version__,scipy.__version__,contactimpactbench.__file__,cib_a5.__file__); assert contactimpactbench.__version__==cib_a5.__version__=="0.2.0rc1"'],t)
+    run('environment',['-c','import contactimpactbench,cib_a5,sys,numpy,scipy; print(sys.version,numpy.__version__,scipy.__version__,contactimpactbench.__file__,cib_a5.__file__); assert contactimpactbench.__version__==cib_a5.__version__=="0.2.0rc2"'],t)
     run('dependency_check',['-m','pip','check'],t)
     run('tests',['-m','pytest','-q','tests'],t)
     run('legacy_full',['-m','contactimpactbench','verify','--full','--output',str(LOG/'legacy_full.json')],t)

@@ -32,9 +32,9 @@ class Initial:
     v: tuple=(4.,0.,-4.)
     w: tuple=(0.,0.,20.)
     def state(self):
-        a=np.asarray([*self.v,*self.w],float)
-        if a.shape!=(6,) or not np.all(np.isfinite(a)) or a[2]>=0:raise ValueError('initial approach requires finite 3-vectors and vz<0')
-        return np.r_[0.,a,0.,0.]
+        v=np.asarray(self.v,float); w=np.asarray(self.w,float)
+        if v.shape!=(3,) or w.shape!=(3,) or not np.all(np.isfinite(v)) or not np.all(np.isfinite(w)) or v[2]>=0:raise ValueError('initial approach requires finite 3-vectors and vz<0')
+        return np.r_[0.,v,w,0.,0.]
 def baseline(law='A',pressure=55160.,zeta=.25,**overrides):
     p=dict(m=.62,R=.12,I=2*.62*.12**2/3,pressure=pressure,mu=.55,cn=3000.,law=law,closure='kelvin');p.update(overrides)
     if p['closure']=='kelvin':

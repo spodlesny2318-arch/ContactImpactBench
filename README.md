@@ -1,17 +1,23 @@
-# ContactImpactBench 0.2.0rc1
+# ContactImpactBench 0.2.0rc2
 
-Research release candidate for verification of single sphere–plane compliant impacts. MIT licensed. Not experimental validation or a general-purpose contact engine. Cloud CI and final publication are pending.
+MIT-licensed research software for event-resolved numerical verification of reduced sphere–plane compliant impacts. The public hybrid solver offers two alternative closures (Kelvin memory K and distributed gross-slip friction D); an independent Hybrid Contact Energy Audit (HCEA) checks exported trajectories for energy, momentum, kinematics, event budgets and model-specific constitutive relations.
 
 ## Install and run
-Python >=3.10 (proposed CI matrix 3.10–3.14), NumPy >=1.24, SciPy >=1.10. Use a dedicated environment. From the repository root, `python -m pip install .` or install the supplied wheel with `python -m pip install dist/contactimpactbench-0.2.0rc1-py3-none-any.whl`. The legacy API and commands `contactimpactbench impact`, `normal`, `friction`, `verify`, `env` retain their 0.1.4 semantics; they reproduce historical numerical benchmarks, not the new event-resolved model. For new calculations use:
+
+Python >=3.10, NumPy >=1.24, SciPy >=1.10. Use a dedicated environment. From the source directory, `python -m pip install .`, or install the supplied RC2 wheel. For new calculations:
 
 ```sh
-python -m cib_a5 simulate examples/hybrid/slide.json --step-us 5 --out trial
-python -m cib_a5 audit trial.csv trial.json --full --out trial_audit.json
-python -m cib_a5 friction 1 0.5 --nodes 64
+python -m contactimpactbench.hybrid simulate examples/hybrid/slide.json --step-us 5 --out trial
+python -m contactimpactbench.hybrid audit trial.csv trial.json --full --out trial_audit.json
+python -m contactimpactbench.hybrid friction 1 0.5 --nodes 64
 ```
 
-`contactimpactbench-hybrid` is the equivalent console entry point. For a new K calculation use `examples/hybrid/kelvin.json`. `--out` for simulate is a file stem; existing outputs can be overwritten. See `docs/HYBRID_API.md` for units, schema, tolerances and limitations. Public `cib_a5.audit` includes full K constitutive equality; `cib_a5.hcea.audit` is the historical low-level balance-only routine.
+`contactimpactbench-hybrid` and `python -m cib_a5` are equivalent entry points. For a K calculation use `examples/hybrid/kelvin.json`. Output paths can overwrite existing files. Use `from contactimpactbench.hybrid import Model, Initial, baseline, solve, audit` in Python.
 
-## Reproducibility and test gate
-`python -m pip install build pytest`, `python -m build`, `python ci_check.py` (one wheel in `dist`). The driver installs the wheel, runs outside the checkout, exercises historical regression and public hybrid audit. Local logs are separately packaged. GitHub Actions is configured, not yet executed. No publication workflow is enabled. See RELEASE_GATE.md. Evidence fixtures reproduce earlier coherent K faults; this is regression, not independent adoption. The separate A7 evidence bundle preserves previous research archives. Historical documentation refers to older versions.
+See [Quickstart](docs/QUICKSTART.md), [mathematical formulation](docs/MATHEMATICAL_FORMULATION.md), [hybrid API](docs/HYBRID_API.md), [trace schema](docs/TRACE_SCHEMA.md), [audit methodology](docs/HCEA_METHODOLOGY.md), [verification](docs/VERIFICATION.md), [reproducibility](docs/REPRODUCIBILITY.md) and [limitations](docs/LIMITATIONS.md).
+
+The historical API and `contactimpactbench impact`, `normal`, `friction`, `verify`, `env` preserve 0.1.4 benchmark semantics; they are not the event-resolved solver. See [legacy API](docs/LEGACY_API.md).
+
+## Release status
+
+RC2 is a pre-release candidate, not a final published release. RC1 cloud verification is prior-version evidence only. Run the installed-wheel verification on RC2 before release; see [release gate](RELEASE_GATE.md). No new DOI or independent third-party adoption is claimed. This software verifies specified numerical models, not experimental contact physics.

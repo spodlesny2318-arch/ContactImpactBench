@@ -1,4 +1,4 @@
-# Python API reference — ContactImpactBench v0.1.1
+# Legacy Python API — preserved 0.1.4 benchmark semantics
 
 The package exposes *numerical verification examples*, not experimentally
 validated predictions for an inflated hyperelastic shell.
